@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mandyz Place — Chic, Timeless & Unique Styles | Accra</title>
+  <style>
+    :root {
+      --bg: #fdfbf9;
+      --surface: #ffffff;
+      --ink: #1e1917;
+      --muted: #6e645f;
+      --accent: #a66e4e;
+      --accent-dark: #855438;
+      --soft: #f4ede7;
+      --border: #e8ded6;
+      --whatsapp: #1f8a4c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      padding-bottom: 84px;
+    }
+    .promo-bar {
+      background: var(--ink);
+      color: #fff;
+      text-align: center;
+      font-size: 12px;
+      padding: 8px 12px;
+      letter-spacing: 0.4px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(253, 251, 249, 0.96);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .brand span { color: var(--accent); }
+    .cart-pill {
+      background: var(--ink);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero {
+      padding: 36px 20px 28px;
+      background: linear-gradient(135deg, #f7efe8 0%, #efe1d5 100%);
+      text-align: center;
+      border-bottom: 1px solid var(--border);
+    }
+    .badge {
+      display: inline-block;
+      background: var(--surface);
+      color: var(--accent-dark);
+      border: 1px solid var(--border);
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+    .hero h1 {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      line-height: 1.22;
+      margin-bottom: 10px;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 14px;
+      max-width: 440px;
+      margin: 0 auto 18px;
+    }
+    .hero-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+    .btn {
+      padding: 11px 18px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+    }
+    .btn-primary { background: var(--accent); color: #fff; }
+    .btn-outline { background: var(--surface); color: var(--ink); border: 1px solid var(--border); }
+
+    .container { max-width: 920px; margin: 0 auto; padding: 22px 16px; }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+    .section-head h2 { font-family: Georgia, serif; font-size: 20px; }
+    .section-head small { color: var(--muted); font-size: 12px; }
+
+    .filters {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 12px;
+      margin-bottom: 10px;
+    }
+    .chip {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+    .chip.active {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .swatch {
+      height: 165px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 12px;
+      color: #fff;
+      font-weight: 600;
+    }
+    .tag {
+      align-self: flex-start;
+      background: rgba(30, 25, 23, 0.72);
+      font-size: 11px;
+      padding: 4px 9px;
+      border-radius: 6px;
+    }
+    .card-body { padding: 13px; flex: 1; display: flex; flex-direction: column; }
+    .card-title { font-weight: 700; font-size: 15px; margin-bottom: 4px; }
+    .card-desc { font-size: 12.5px; color: var(--muted); margin-bottom: 10px; }
+    .price { font-weight: 700; font-size: 15px; color: var(--accent-dark); margin-bottom: 10px; }
+
+    .sizes { display: flex; gap: 6px; margin-bottom: 12px; }
+    .size-btn {
+      border: 1px solid var(--border);
+      background: var(--bg);
+      padding: 4px 9px;
+      border-radius: 6px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+    .size-btn.selected {
+      background: var(--ink);
+      color: #fff;
+      border-color: var(--ink);
+    }
+    .add-btn {
+      margin-top: auto;
+      width: 100%;
+      background: var(--soft);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      padding: 9px;
+      border-radius: 9px;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .add-btn:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+    .checkout-box {
+      margin-top: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+    }
+    .checkout-box h3 { font-family: Georgia, serif; font-size: 19px; margin-bottom: 6px; }
+    .checkout-box p.sub { font-size: 13px; color: var(--muted); margin-bottom: 14px; }
+    .cart-list {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 0;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+    }
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 6px 0;
+    }
+    .remove-link {
+      color: #b43c3c;
+      background: none;
+      border: none;
+      font-size: 12px;
+      margin-left: 8px;
+      cursor: pointer;
+    }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    @media (max-width: 560px) { .form-grid { grid-template-columns: 1fr; } }
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13.5px;
+      background: var(--bg);
+    }
+    .pay-options { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .pay-pill {
+      flex: 1;
+      min-width: 130px;
+      text-align: center;
+      padding: 10px;
+      border: 1px solid var(--border);
+      border-radius: 9px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      background: var(--bg);
+    }
+    .pay-pill.active {
+      border-color: var(--accent);
+      background: var(--soft);
+      color: var(--accent-dark);
+    }
+    .order-btn {
+      width: 100%;
+      background: var(--whatsapp);
+      color: #fff;
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 14.5px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .info-strip {
+      margin-top: 22px;
+      background: var(--soft);
+      border-radius: 14px;
+      padding: 16px;
+      font-size: 13px;
+      color: var(--muted);
+      display: grid;
+      gap: 6px;
+    }
+    .info-strip strong { color: var(--ink); }
+    .floating-bar {
+      position: fixed;
+      bottom: 12px;
+      left: 12px;
+      right: 12px;
+      max-width: 896px;
+      margin: 0 auto;
+      background: var(--ink);
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+      font-size: 13.5px;
+    }
+    .floating-bar a {
+      background: var(--accent);
+      color: #fff;
+      text-decoration: none;
+      padding: 7px 13px;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 12.5px;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="promo-bar">
+    Same-Day Dispatch in Accra • Pay via MTN MoMo, Telecel Cash, or Card
+  </div>
+
+  <header>
+    <div class="brand">Mandyz <span>Place</span></div>
+    <button class="cart-pill" onclick="document.getElementById('checkout').scrollIntoView({behavior:'smooth'})">
+      Bag (<span id="bagCount">1</span>) • GHS <span id="bagTotal">420</span>
+    </button>
+  </header>
+
+  <section class="hero">
+    <div class="badge">Dansoman, Accra • @mandyz_place</div>
+    <h1>Chic, Timeless &amp; Unique Styles That Stand Out</h1>
+    <p>Curated looks for the modern woman. Browse available pieces, pick your size, and complete your order in seconds.</p>
+    <div class="hero-actions">
+      <a href="#catalog" class="btn btn-primary">Shop New Arrivals</a>
+      <a href="#checkout" class="btn btn-outline">Instant MoMo / WhatsApp Order</a>
+    </div>
+  </section>
+
+  <main class="container" id="catalog">
+    <div class="section-head">
+      <h2>Featured Boutique Edit</h2>
+      <small>Tap a size &amp; add to bag</small>
+    </div>
+
+    <div class="filters">
+      <button class="chip active" onclick="filterItems('all', this)">All Styles</button>
+      <button class="chip" onclick="filterItems('dresses', this)">Occasion Dresses</button>
+      <button class="chip" onclick="filterItems('sets', this)">Two-Piece Sets</button>
+      <button class="chip" onclick="filterItems('work', this)">Chic Workwear</button>
+    </div>
+
+    <div class="grid" id="productGrid"></div>
+
+    <section class="checkout-box" id="checkout">
+      <h3>Express Mobile Checkout</h3>
+      <p class="sub">No DMs needed to check prices or sizes—confirm your bag below and send straight to Mandyz Place.</p>
+
+      <div class="cart-list" id="cartList"></div>
+
+      <div class="form-grid">
+        <input type="text" id="custName" placeholder="Your Full Name" />
+        <input type="text" id="custLocation" placeholder="Delivery Area (e.g. East Legon, Dansoman)" />
+      </div>
+
+      <div class="pay-options">
+        <div class="pay-pill active" onclick="selectPay(this, 'MTN MoMo / Telecel Cash')">Mobile Money (MoMo)</div>
+        <div class="pay-pill" onclick="selectPay(this, 'Bank Card / Paystack')">Debit / Credit Card</div>
+        <div class="pay-pill" onclick="selectPay(this, 'In-Store Pickup (Dansoman)')">Boutique Pickup</div>
+      </div>
+
+      <button class="order-btn" onclick="sendWhatsAppOrder()">
+        Confirm &amp; Send Order via WhatsApp (GHS <span id="btnTotal">420</span>)
+      </button>
+    </section>
+
+    <section class="info-strip">
+      <div><strong>Boutique Location:</strong> Dansoman (near Dansoman Roundabout / Oblogo Rd), Accra</div>
+      <div><strong>Opening Hours:</strong> Monday – Saturday, 9:00 AM – 6:00 PM</div>
+      <div><strong>Instagram &amp; Orders:</strong> @mandyz_place • +233 24 238 4291</div>
+    </section>
+  </main>
+
+  <div class="floating-bar">
+    <span><strong>Sample Storefront Preview</strong> for Mandyz Place</span>
+    <a href="#checkout">View Bag (GHS <span id="floatTotal">420</span>)</a>
+  </div>
+
+  <script>
+    const products = [
+      {
+        id: 1,
+        name: "Sienna Draped Midi Dress",
+        cat: "dresses",
+        price: 420,
+        desc: "Flattering ruched waist silhouette for brunch, dinner, or events.",
+        bg: "linear-gradient(135deg, #8c4a32, #c9866b)",
+        tag: "Bestseller"
+      },
+      {
+        id: 2,
+        name: "Nadia Tailored Linen Two-Piece",
+        cat: "sets",
+        price: 480,
+        desc: "Breathable structured top and wide-leg trousers in warm sand.",
+        bg: "linear-gradient(135deg, #7a6855, #b8a38c)",
+        tag: "New In"
+      },
+      {
+        id: 3,
+        name: "Abena Pleated Satin Maxi",
+        cat: "dresses",
+        price: 550,
+        desc: "Statement evening drape with subtle sheen and effortless movement.",
+        bg: "linear-gradient(135deg, #2d3e40, #5c7a7d)",
+        tag: "Limited Stock"
+      },
+      {
+        id: 4,
+        name: "Zara Belted Blazer & Skirt Set",
+        cat: "work",
+        price: 510,
+        desc: "Sharp, modern boardroom-to-evening tailoring.",
+        bg: "linear-gradient(135deg, #4b384c, #8a6b8c)",
+        tag: "Chic Edit"
+      }
+    ];
+
+    const selectedSizes = { 1: "M", 2: "M", 3: "L", 4: "S" };
+    let bag = [{ id: 1, name: "Sienna Draped Midi Dress", size: "M", price: 420 }];
+    let paymentMethod = "MTN MoMo / Telecel Cash";
+
+    function renderProducts(filter = "all") {
+      const grid = document.getElementById("productGrid");
+      const list = filter === "all" ? products : products.filter(p => p.cat === filter);
+      grid.innerHTML = list.map(p => `
+        <div class="card">
+          <div class="swatch" style="background:${p.bg}">
+            <span class="tag">${p.tag}</span>
+            <span>${p.name}</span>
+          </div>
+          <div class="card-body">
+            <div class="card-title">${p.name}</div>
+            <div class="card-desc">${p.desc}</div>
+            <div class="price">GHS ${p.price}</div>
+            <div class="sizes">
+              ${["S", "M", "L", "XL"].map(s => `
+                <button class="size-btn ${selectedSizes[p.id] === s ? "selected" : ""}"
+                  onclick="pickSize(${p.id}, '${s}', '${filter}')">${s}</button>
+              `).join("")}
+            </div>
+            <button class="add-btn" onclick="addToBag(${p.id})">+ Add to Bag</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function pickSize(id, size, currentFilter) {
+      selectedSizes[id] = size;
+      renderProducts(currentFilter);
+    }
+
+    function filterItems(cat, el) {
+      document.querySelectorAll(".chip").forEach(c => c.classList.remove("active"));
+      el.classList.add("active");
+      renderProducts(cat);
+    }
+
+    function addToBag(id) {
+      const item = products.find(p => p.id === id);
+      bag.push({ id: item.id, name: item.name, size: selectedSizes[id], price: item.price });
+      renderBag();
+    }
+
+    function removeFromBag(idx) {
+      bag.splice(idx, 1);
+      renderBag();
+    }
+
+    function renderBag() {
+      const list = document.getElementById("cartList");
+      const total = bag.reduce((sum, i) => sum + i.price, 0);
+      document.getElementById("bagCount").textContent = bag.length;
+      document.getElementById("bagTotal").textContent = total;
+      document.getElementById("btnTotal").textContent = total;
+      document.getElementById("floatTotal").textContent = total;
+
+      if (!bag.length) {
+        list.innerHTML = `<div style="color:#6e645f;">Your bag is empty—tap "+ Add to Bag" on any style above.</div>`;
+        return;
+      }
+      list.innerHTML = bag.map((item, idx) => `
+        <div class="cart-item">
+          <span>${item.name} (Size ${item.size})</span>
+          <span>
+            <strong>GHS ${item.price}</strong>
+            <button class="remove-link" onclick="removeFromBag(${idx})">Remove</button>
+          </span>
+        </div>
+      `).join("");
+    }
+
+    function selectPay(el, method) {
+      document.querySelectorAll(".pay-pill").forEach(p => p.classList.remove("active"));
+      el.classList.add("active");
+      paymentMethod = method;
+    }
+
+    function sendWhatsAppOrder() {
+      if (!bag.length) {
+        alert("Please add at least one item to your bag first.");
+        return;
+      }
+      const name = document.getElementById("custName").value.trim() || "Customer";
+      const loc = document.getElementById("custLocation").value.trim() || "Accra";
+      const total = bag.reduce((sum, i) => sum + i.price, 0);
+      const lines = bag.map(i => `• ${i.name} (Size ${i.size}) - GHS ${i.price}`).join("%0A");
+      const text = `Hello Mandyz Place! I'd like to place an order:%0A%0A${lines}%0A%0ATotal: GHS ${total}%0AName: ${encodeURIComponent(name)}%0ADelivery: ${encodeURIComponent(loc)}%0APayment: ${encodeURIComponent(paymentMethod)}`;
+      window.open(`https://wa.me/233242384291?text=${text}`, "_blank");
+    }
+
+    renderProducts();
+    renderBag();
+  </script>
+</body>
+</html>
